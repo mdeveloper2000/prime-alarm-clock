@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/primevue@4.5.5/umd/primevue.min.js"></script>
+    <script src="https://unpkg.com/@primeuix/themes/umd/aura.js"></script>
+    <link href="https://unpkg.com/primeicons/primeicons.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <title>Prime Alarm Clock</title>
+</head>
+
+<body>
+    <div id="app">
+        <p-panel header="Prime Alarm Clock">
+            <p>
+                <i class="pi pi-code"></i> Built with Vue.js and PrimeVue
+            </p>
+            <p-card>
+                <template #title v-if="!running">
+                    <i class="pi pi-bell"></i> Remind me in:
+                </template>
+                <template #content>
+                    <div v-if="!running">
+                        <div class="row">
+                            <p-select v-model="minutes" :options="minutesList" placeholder="Minutes"></p-select>
+                            <p-button label="Set Alarm" icon="pi pi-stopwatch" @click="setAlarm"></p-button>
+                        </div>
+                    </div>
+                    <div v-if="running">
+                        <div v-if="playing">
+                            <p-button label="Stop Alarm" icon="pi pi-times" @click="stopAlarm"></p-button>
+                            <audio autoplay loop>
+                                <source :src="audioSource" :type="audioType">
+                            </audio>
+                        </div>
+                        <p-progressbar :value=progress></p-progressbar> 
+                    </div> 
+                </template>
+            </p-card>
+        </p-panel>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
